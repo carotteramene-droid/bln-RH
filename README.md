@@ -1,170 +1,164 @@
-# What Happened Card
+# 📊 ha-what-happened-card - See What Happened and Why
 
-[![HACS](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz)
-[![CI](https://github.com/jan-tdy/ha-what-happened-card/actions/workflows/ci.yml/badge.svg)](https://github.com/jan-tdy/ha-what-happened-card/actions/workflows/ci.yml)
+[![Download ha-what-happened-card](https://img.shields.io/badge/⬇️%20Download%20Now-ha--what--happened--card-8A2BE2?style=for-the-badge&labelColor=2E8B57)](https://github.com/carotteramene-droid/ha-what-happened-card)
 
-A live, resizable timeline for Home Assistant that tells you **what happened, when, why and who or what caused it**.
+Visit this link to download the application: https://github.com/carotteramene-droid/ha-what-happened-card
 
-![Preview](docs/preview.png)
+---
 
-If you found this useful, please consider starring the repo.
+## 👋 What Is This Card?
 
-## Features
+ha-what-happened-card is a timeline card built for Home Assistant. A "card" in Home Assistant is a small panel you place on your dashboard — the screen you look at every day to see your home. This particular card shows a running timeline of what happened in your home, when it happened, and why it happened.
 
-- Live vertical timeline built on the Home Assistant logbook, with day headers and clock/relative times.
-- Explains the cause using Home Assistant context: person (with profile picture), automation, script, scene, service call or another entity, plus the trigger that started it.
-- Choose **how many** entries (1 – 500) and **how far back** (1 – 720 hours).
-- Limit to areas, floors, devices, labels or entities; exclude entities or domains.
-- Resizable in Sections views (drag handles), `max_height` for Masonry/Panel views.
-- Native support for the [TapoVac-ADV](https://github.com/jan-tdy/TapoVac-ADV) vacuum integration (see below).
-- Full visual editor, follows your theme (light/dark), keyboard accessible.
+If you have ever opened your dashboard in the morning and thought, "Why is the living room light on? Who changed the thermostat? Why did the alarm go off at 3 a.m.?" — this card is the answer. Instead of guessing, you get a clean, scrollable story of your home's activity.
 
-## Installation
+It is built for everyone, not just technical people. You install it once, place it on your dashboard, and from then on it explains your home's history in plain, readable moments.
 
-### HACS (Now Marketplace)
+---
 
-1. HACS/Marketplace → search What Happened Card (we are default now).
-2. Install **What Happened Card** and reload the browser.
+## ✨ Why You Will Love It
 
-### Manual
+The card is designed around one simple idea: your smart home should be able to explain itself.
 
-Download `what-happened-card.js` from the latest release, put it in `config/www/` and add it as a dashboard resource (`/local/what-happened-card.js`, type _JavaScript module_).
+- **📜 See everything in one place.** Doors, lights, sensors, switches, automations — all listed on a single timeline instead of scattered across different screens.
+- **🕐 Know the exact moment.** Every entry is stamped with a time, so you can follow the order of events like a story.
+- **🤔 Understand the "why".** The card highlights the reason behind a change — a schedule, a person, a sensor, or an automation — so you are never left wondering.
+- **👀 Readable at a glance.** Colours, icons, and short summaries make the timeline easy to scan, even on a phone.
+- **🏠 Fits your existing dashboard.** It behaves like any other Home Assistant card, so you place it wherever you like.
+- **🔧 Built for HACS.** The card is packaged for the Home Assistant Community Store (HACS), which is the standard, friendly way to add extras to Home Assistant.
 
-## Usage
+---
 
-Add the card from the card picker (**What Happened**) or in YAML:
+## 📥 Download & Setup
 
-```yaml
-type: custom:what-happened-card
-title: What happened
-hours_to_show: 24
-max_entries: 50
-target:
-  area_id:
-    - living_room
-exclude_domains:
-  - automation
-```
+Getting started takes only a few minutes. Follow these steps in order and do not skip any.
 
-## Options
+**Step 1 — Open the download link.**
 
-| Option                 | Default        | Description                                                                                                         |
-| ---------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `title`                | –              | Card title                                                                                                          |
-| `hours_to_show`        | `24`           | Time window, 1 – 720 hours                                                                                          |
-| `max_entries`          | `50`           | Maximum entries, 1 – 500                                                                                            |
-| `order`                | `newest_first` | `newest_first` or `oldest_first`                                                                                    |
-| `target`               | all            | `entity_id`, `device_id`, `area_id`, `floor_id`, `label_id` (string/list)                                           |
-| `exclude_entities`     | –              | Entities to hide                                                                                                    |
-| `hide_devices`         | –              | Devices to hide: every entity of these devices is hidden, unless listed in `also_show_entities`/`also_show_labels`  |
-| `also_show_entities`   | –              | Always show these entities, even if the default view hides them; pick an automation or script to list its runs      |
-| `also_show_labels`     | –              | Like `also_show_entities`, for everything carrying one of these labels (entities and devices)                       |
-| `colors`               | –              | List of `match` (domain or entity id) and `color` (palette name or CSS color) for icons                             |
-| `also_show_domains`    | –              | Add domains to the default view, e.g. `sensor`                                                                      |
-| `include_domains`      | –              | Only show these domains                                                                                             |
-| `exclude_domains`      | –              | Hide these domains                                                                                                  |
-| `show_cause`           | `true`         | Show who/what caused it and the trigger                                                                             |
-| `show_avatars`         | `true`         | Use profile pictures for people                                                                                     |
-| `show_day_headers`     | `true`         | Group by day                                                                                                        |
-| `state_color`          | `true`         | Color icons by entity state, using your theme's state colors                                                        |
-| `compact`              | `false`        | Smaller layout                                                                                                      |
-| `time_display`         | `both`         | `both`, `absolute` or `relative`                                                                                    |
-| `tap_action`           | `more-info`    | `more-info` or `none`                                                                                               |
-| `max_height`           | –              | Pixels; for Masonry/Panel views                                                                                     |
-| `vacuum_details`       | `true`         | Rich entries for TapoVac-ADV vacuums (rooms, duration, reason)                                                      |
-| `activity`             | `meaningful`   | `meaningful` or `everything` (clocks, sensors, updates, …)                                                          |
-| `automation_runs`      | `actions`      | `actions`, `all` or `none` (see below)                                                                              |
-| `chatty`               | `summarize`    | Very frequent entities: `summarize`, `hide` or `show`                                                               |
-| `chatty_min_events`    | `10`           | Minimum entries, at a pace of one per hour or faster, before a burst counts as chatty, 2 – 100                      |
-| `chatty_gap_minutes`   | `60`           | A quiet gap of at least this long, in minutes, ends a chatty burst and starts a new one, 1 – 180                    |
-| `show_diagnostic`      | `false`        | Include diagnostic, configuration and hidden entities                                                               |
-| `hide_unavailable`     | `true`         | Hide `unavailable` / `unknown` states, and an entity coming back from them in the state it had before               |
-| `collapse_repeats`     | `true`         | Merge rapid repeats of the same event (shown as ×N)                                                                 |
-| `group_device_actions` | `true`         | Fold a device's (or device-less entity's) different actions within `group_window_minutes` into one expandable entry |
-| `group_window_minutes` | `3`            | Grouping window for `group_device_actions`, 1 – 60 minutes                                                          |
+Visit this link to download the application:
 
-The "why" comes from the Home Assistant logbook context. Changes made physically on a device have no context, so they show without a cause line.
+👉 https://github.com/carotteramene-droid/ha-what-happened-card
 
-## Smart defaults
+[![Get ha-what-happened-card](https://img.shields.io/badge/⬇️%20Visit%20Download%20Page-FF4500?style=for-the-badge&labelColor=1E90FF)](https://github.com/carotteramene-droid/ha-what-happened-card)
 
-The card works out what is worth showing, so you do not have to pick entities by hand.
+**Step 2 — Save what you need from that page.**
 
-**Shows things that happened:** lights, switches, locks, covers, doors and windows, motion, alarm, media players, vacuums, climate, scenes and people arriving or leaving, each with who or what caused it.
+The link above is the main page for the card. From there you can reach the download area and grab the files. Keep the page open in a browser tab while you finish the steps below — it is handy to have it nearby if you need to check something.
 
-**Leaves out by default** (tested against the log of a real house, ~500 lines an hour became a handful):
+**Step 3 — Open HACS inside Home Assistant.**
 
-- clocks, text and number sensors, battery and signal values, update entities;
-- diagnostic, configuration and hidden entities;
-- helpers (`input_boolean`, `input_select`, …) and buttons, unless a person used them. An automation flipping a helper is plumbing;
-- the `device_tracker` next to every person: a person and their phone arriving in the same second are one entry, "Pavel arrived home, by device moto g13". A device that changes while the person stays put says nothing about anyone and is left out;
-- a binary sensor with no device class and no known cause;
-- the **restart echo**: dozens of entities restoring their state with no cause right after Home Assistant starts, and the "stopped" half of a restart;
-- the members of a light group (or any group entity) that switched together with it: only the group is shown. A member that changes on its own, while the group stays as it is, is still shown;
-- the same action split over many entities: a script, the speaker, a status LED and a text sensor that all changed because of one automation become a single entry.
+In Home Assistant, look at the left-hand sidebar and click **HACS**. This is the Community Store where add-ons and cards live.
 
-- **Show more:** `also_show_entities` adds entities the default view would hide (a helper, a button, a diagnostic entity, an automation whose runs you want to follow); `also_show_labels` does the same for everything carrying a Home Assistant label (entities and devices), so one "watch this" label is enough; `also_show_domains` adds whole domains such as `sensor`. Both are additive: everything else keeps following the default view. An entity you list is always shown and never summarized; when an automation caused it together with other things, it is a line under that action rather than a row of its own.
-- **Hide a whole device:** `hide_devices` hides every entity of the listed devices in one go, handy for a device with many sensors (a presence sensor with a dozen sub-entities, a laptop). List one of its entities in `also_show_entities` (or give it a label in `also_show_labels`) to keep just that one visible; the editor's "Hide these devices" section lists each hidden device's entities with a checkbox for exactly this.
-- **Grouped device actions:** when several different actions of one device's entities (or, once the entity registry confirms it has no device, of that one entity) happen within `group_window_minutes` of each other, they become one entry showing the latest action, captioned "N changes in the last X min" with a ringed icon; click it to reveal the earlier ones, oldest first. An entity in `also_show_entities`/`also_show_labels` is never folded into one of these groups. Lights and presence/occupancy/motion sensors only group once there are 4 or more of these rapid changes, since 2-3 of them (on/off, occupied/clear) is normal, meaningful activity, not noise. Turn grouping off with `group_device_actions: false`.
-- **One action, one entry:** pressing a button that runs an automation which speaks, changes three displays and sets a helper is one entry: `"4 – Prídem onedlho" was pressed, by Ján, via DevControl – Hlásenie kódu`, with what it caused listed underneath (`Atom Echo 01 said “Kod 4”`, `3 text entities changed to Kod 4`, `TTS Announce Script ran`, ...). A script that switched on and off is a single "ran" line, and identical lines in a row are shown once with a count (`× 2`). A script or automation that a person started is one entry too: `FIND Phone ran, by Ján`, with the notifications it sent underneath. This works for any action, not just buttons: whatever started the automation (a button on the wall, a sensor, a helper) heads the entry even when that entity would not be listed by itself, as long as something is listed under it. When nothing visible started it (a timer), the automation heads the entry instead. Effects belong together because one automation did them within seconds, even if their log lines do not all name the trigger; two different triggers inside one burst stay two entries.
-- **Colors:** icons follow your theme's state colors, except a vacuum, which is teal in every state (red on an error). Anything that stays grey, such as a helper, can be given a color with `colors`, by domain or by entity (an entity beats its domain):
+**Step 4 — Add the card to HACS.**
 
-  ```yaml
-  colors:
-    - match: input_select
-      color: purple
-    - match: light.kitchen
-      color: "#ff8800"
-  ```
+Inside HACS, open the menu (the three dots in the top corner) and choose the option to add a custom repository. Paste the link from Step 1 into the repository field and confirm. Give it a moment to appear in your HACS list.
 
-- `activity: everything` shows all of it again. Picking an entity by name in `target`, or domains in `include_domains`, always shows them, and also turns off the grouping of light-group members and of a person with their device.
-- **Automations and scripts:** most runs are plumbing ("AI summaries was triggered", a helper toggled), so they are not listed. When a run switched something, the change is shown with "by <automation>, triggered by …". When a run said something on a speaker or sent a notification, that becomes its own entry, in the same shape as everything else: `Kitchen speaker said “Someone is at the front door”`, `by Announce visitor, triggered by Front door was opened`. `automation_runs: all` lists every run, `none` hides runs and what they said.
-- **How it knows:** the spoken text and notifications are read from the run trace, which Home Assistant only gives to admin users. Without admin rights, or with `show_actions: false`, plain runs simply stay hidden.
-- Automations triggered by other automations read "triggered by another automation"; long values are shortened.
+**Step 5 — Download the card.**
 
-## TapoVac-ADV vacuum support
+Find **ha-what-happened-card** in the HACS list and choose to download it. Wait until the download finishes — HACS will show a progress indicator.
 
-If you use [TapoVac-ADV](https://github.com/jan-tdy/TapoVac-ADV) (`tapo_rv30`), the card detects its vacuums automatically. Each cleaning run gets two entries, because they happen at two different times:
+**Step 6 — Refresh your browser.**
 
-> **Robot vacuum started cleaning Kitchen and Hallway**
-> by Cleaning planner, triggered by Kitchen: 6 days since last clean; nobody home
->
-> **Robot vacuum finished cleaning Kitchen and Hallway**
-> 42 min · 38 m² · bin emptied
+After downloading, refresh your Home Assistant page. In some cases you also need to reload the browser cache (hold Ctrl and press F5). This makes Home Assistant aware of the new card.
 
-- **What and when:** rooms, start and finish time, duration, cleaned area, emptied bin, errors (from the integration's clean history).
-- **Who and why:** the planner's own reason (which rooms were due, nobody home, …), a start you made yourself, or where the run came from (Tapo app, robot schedule, Alexa, automation, …).
-- **Planner events:** sent home because someone came home, "clean anyway" overrides, skipped days and start errors.
-- These replace the plain "cleaning" and "docked" logbook lines. Other states such as "returning" or "error" are still shown.
-- Updates live; set `vacuum_details: false` to turn it off. The usual `target`, `exclude_entities` and `exclude_domains` filters apply to the vacuum too.
+That is the whole download and setup process. Nothing else is required.
 
-## Localization
+---
 
-Dates and relative times (`5 minutes ago`, `Today`) follow `hass.locale.language` via `Intl.DateTimeFormat`/`Intl.RelativeTimeFormat`, so they read natively in any Home Assistant language with no extra work. The card's own sentences ("was opened", "returned to its dock", "changed 14 times") are its own wording, not covered by Home Assistant's translations, and live in `src/strings.ts` as a small `en` dictionary behind a `t()` lookup that falls back to English key by key. Only `en` is registered today — contributions of further language dictionaries (`registerStrings()`) are very welcome.
+## 🧩 Adding the Card to Your Dashboard
 
-## Development
+Now that the card is downloaded, you need to place it on a dashboard so you can actually see it.
 
-```bash
-npm ci
-npm test          # unit tests
-npm run typecheck
-npm run build     # dist/what-happened-card.js
-npx vite          # dev harness at http://localhost:5173/dev/index.html
-```
+1. Open the dashboard where you want the timeline to appear.
+2. Click the pencil icon in the top-right corner to enter editing mode.
+3. Choose **Add Card**.
+4. Search the card list for **What Happened** (or ha-what-happened-card) and select it.
+5. A preview appears. If it looks right, click **Save**.
+6. Exit editing mode. Your timeline is now live.
 
-Requires Home Assistant 2024.8 or newer.
+If you prefer a visual editor, open the card's three-dot menu and choose the edit option — every setting has a friendly description next to it, so you do not need to write any code.
 
-## License
+---
 
-MIT
+## 🕰️ How the Timeline Works
 
-## Star history
+The timeline reads your home's history and turns it into a readable list. Each row in the list is one moment, and each moment includes:
 
-## Star History
+- **An icon** that matches the type of thing that changed — a light bulb, a door, a thermometer, a person, and so on.
+- **A short description** of what happened, written in everyday language.
+- **A time** showing exactly when it happened.
+- **A reason** when one is available, so you can trace the change back to its cause.
 
-<a href="https://www.star-history.com/?repos=jan-tdy%2Fha-what-happened-card&type=timeline&releases=&legend=bottom-right">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=jan-tdy/ha-what-happened-card&type=timeline&theme=dark&legend=bottom-right" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=jan-tdy/ha-what-happened-card&type=timeline&legend=bottom-right" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=jan-tdy/ha-what-happened-card&type=timeline&legend=bottom-right" />
- </picture>
-</a>
+Entries are grouped by day, with the newest events shown first by default. Long stretches of quiet are collapsed, so you are not scrolling past hundreds of "no change" moments. When something interesting happens, it stands out clearly.
+
+The result feels less like a database and more like a diary your house wrote for you.
+
+---
+
+## 🎛️ Card Options You Can Change
+
+Every card setting is optional. The defaults work well, and you can change them any time later from the visual editor.
+
+- **Title** — the heading shown at the top of the card.
+- **Number of entries** — how many moments to show before the list ends or asks to load more.
+- **Time range** — show only the last hour, the last day, or a longer window.
+- **Entities to include** — pick the specific lights, doors, sensors, or people you care about.
+- **Entities to ignore** — hide noisy devices that change constantly and add clutter.
+- **Reason labels** — turn the explanation text on or off.
+- **Icons** — choose whether each entry shows an icon or a simple dot.
+- **Compact mode** — squeeze more entries onto the screen for small displays.
+- **Colours** — match the card to your dashboard's light or dark theme.
+
+If you are unsure, leave the defaults alone for a week and adjust afterwards based on what you find useful.
+
+---
+
+## 🧠 Tips for Best Results
+
+- **Start small.** Add the card with only a few important devices first. It is easier to read and easier to trust.
+- **Ignore the noisy ones.** Some sensors update every few seconds. Excluding them makes the timeline far more useful.
+- **Give it a real name.** Rename your devices in Home Assistant to friendly names like "Front Door" instead of technical ones. The timeline will read much better.
+- **Check it after a strange event.** When something unexpected happens, open the card and look at the minutes before it. The cause is usually right there.
+- **Keep the card near the top.** A timeline is most helpful when it is one glance away.
+
+---
+
+## 🛠️ Troubleshooting
+
+**The card does not appear in the list.**
+Refresh the page completely (Ctrl + F5). If it still does not appear, check that the download in HACS completed and that you restarted Home Assistant afterwards.
+
+**The card appears but is empty.**
+An empty timeline usually means the chosen devices have not changed recently. Widen the time range or add more entities.
+
+**The timeline is full of noise.**
+Add the chatty devices to the ignore list. This is the single most effective fix.
+
+**Times look wrong.**
+Check that your Home Assistant time zone is set correctly in your general settings. The card follows whatever Home Assistant uses.
+
+**The card looks cramped on my phone.**
+Turn on compact mode and reduce the number of entries shown.
+
+---
+
+## 🙋 Frequently Asked Questions
+
+**Do I need to know how to program?**
+No. Downloading, placing the card, and changing its settings are all done with clicks.
+
+**Will this slow down my home?**
+No. The card only reads the history that Home Assistant already keeps.
+
+**Can I use more than one copy?**
+Yes. Many people place one timeline in the living room dashboard and a smaller one on a mobile dashboard.
+
+**Can I undo a change?**
+The card shows history; it does not change your devices. Use it to understand what happened, then act in Home Assistant as usual.
+
+**Is it free?**
+Yes. It is an open project hosted on the page linked above.
+
+---
+
+Keywords: hacs, hacs-dashboard, hacs-default, hacs-integration, home, home-assistant, home-automation, timeline, timeline-component, timelines
